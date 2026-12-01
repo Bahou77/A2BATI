@@ -85,7 +85,8 @@ export class AppComponent implements OnInit, OnDestroy {
   };
   marqueeReviews: Review[] = [];
   reviewsSetSize = 0;
-  reviewsDuration = 40;
+  reviewsDuration = 48;
+  reviewsPlaying = true;
   reviewsSummary: ReviewsSummary | null = null;
   private allPhotos: GalleryPhoto[] = [];
   private galleryTimer?: ReturnType<typeof setTimeout>;
@@ -161,6 +162,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ];
 
   ngOnInit(): void {
+    this.reviewsPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     void this.loadGallery();
     void this.loadReviews();
   }
@@ -220,6 +222,10 @@ export class AppComponent implements OnInit, OnDestroy {
     return '★'.repeat(filled) + '☆'.repeat(5 - filled);
   }
 
+  toggleReviewsPlayback(): void {
+    this.reviewsPlaying = !this.reviewsPlaying;
+  }
+
   async loadReviews(): Promise<void> {
     // Les avis sont saisis à la main dans public/reviews.json.
     const payload = await this.fetchReviews('/reviews.json');
@@ -240,7 +246,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const repeat = Math.ceil(MIN_CARDS_PER_LOOP / payload.reviews.length);
     const loop = Array.from({ length: repeat }, () => payload.reviews).flat();
     this.reviewsSetSize = loop.length;
-    this.reviewsDuration = Math.max(60, loop.length * 14);
+    this.reviewsDuration = Math.max(48, loop.length * 6);
     this.marqueeReviews = [...loop, ...loop];
   }
 
