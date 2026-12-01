@@ -163,22 +163,9 @@
         <p class="eyebrow">Avis clients</p>
         <h2 id="reviews-heading">La meilleure preuve<br>reste la durée.</h2>
       </div>
-      <button
-        type="button"
-        class="reviews-playback"
-        (click)="toggleReviewsPlayback()"
-        [attr.aria-pressed]="reviewsPlaying"
-        [attr.aria-label]="reviewsPlaying ? 'Mettre le défilement des avis en pause' : 'Lancer le défilement des avis'">
-        <span aria-hidden="true">{{ reviewsPlaying ? 'Ⅱ' : '▶' }}</span>
-        {{ reviewsPlaying ? 'Mettre en pause' : 'Lancer le défilement' }}
-      </button>
     </div>
     @if (marqueeReviews.length > 0) {
-      <div
-        class="reviews-marquee"
-        [class.is-playing]="reviewsPlaying"
-        role="region"
-        aria-label="Avis Google de nos clients">
+      <div class="reviews-marquee" role="region" aria-label="Avis Google de nos clients">
         <div class="reviews-track" [style.animation-duration.s]="reviewsDuration">
           @for (review of marqueeReviews; track $index) {
             <div class="review-item" [attr.aria-hidden]="$index >= reviewsSetSize ? 'true' : null">

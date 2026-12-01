@@ -86,7 +86,6 @@ export class AppComponent implements OnInit, OnDestroy {
   marqueeReviews: Review[] = [];
   reviewsSetSize = 0;
   reviewsDuration = 48;
-  reviewsPlaying = true;
   reviewsSummary: ReviewsSummary | null = null;
   private allPhotos: GalleryPhoto[] = [];
   private galleryTimer?: ReturnType<typeof setTimeout>;
@@ -162,7 +161,6 @@ export class AppComponent implements OnInit, OnDestroy {
   ];
 
   ngOnInit(): void {
-    this.reviewsPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     void this.loadGallery();
     void this.loadReviews();
   }
@@ -220,10 +218,6 @@ export class AppComponent implements OnInit, OnDestroy {
   stars(rating: number): string {
     const filled = Math.max(0, Math.min(5, Math.round(rating)));
     return '★'.repeat(filled) + '☆'.repeat(5 - filled);
-  }
-
-  toggleReviewsPlayback(): void {
-    this.reviewsPlaying = !this.reviewsPlaying;
   }
 
   async loadReviews(): Promise<void> {

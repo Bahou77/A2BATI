@@ -979,65 +979,6 @@ app-root {
   font-size: clamp(40px, 5vw, 64px);
 }
 
-.reviews-playback {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: #5d6668;
-  background: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-.reviews-playback:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
-
-.reviews-playback:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 3px;
-}
-
-.reviews-playback span {
-  width: 12px;
-  color: var(--orange);
-  font-size: 9px;
-  text-align: center;
-}
-
-.reviews-marquee:not(.is-playing) .reviews-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reviews-marquee {
-    overflow-x: auto;
-  }
-
-  .reviews-track {
-    animation: none;
-  }
-
-  .reviews-marquee.is-playing .reviews-track {
-    animation: reviews-scroll 48s linear infinite;
-  }
-
-  .reviews-marquee.is-playing .review-item[aria-hidden="true"] {
-    display: flex;
-  }
-
-  .review-item[aria-hidden="true"] {
-    display: none;
-  }
-}
-
 .project-gallery {
   color: #fff;
   background: #333a3d;
@@ -1923,8 +1864,7 @@ app-root {
   }
 
   .reviews-heading {
-    display: flex;
-    align-items: flex-end;
+    display: block;
     margin-bottom: 32px;
     padding: 0 24px;
   }
@@ -1935,17 +1875,6 @@ app-root {
 
   .review-score > b {
     font-size: 46px;
-  }
-
-  .reviews-playback {
-    flex: none;
-    padding: 9px;
-    font-size: 0;
-  }
-
-  .reviews-playback span {
-    width: 14px;
-    font-size: 9px;
   }
 
   .review-card.p-card {
